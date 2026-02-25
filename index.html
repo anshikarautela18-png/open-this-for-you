@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Open This 💌</title>
+
+<!-- Handwritten Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(
+      135deg,
+      #f1e6ff,
+      #e6d9ff,
+      #dcd0ff,
+      #f6edff
+    );
+    background-size: 400% 400%;
+    animation: glow 14s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Dancing Script', cursive;
+    overflow: hidden;
+  }
+
+  @keyframes glow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Soft background hearts */
+  .bg-heart {
+    position: absolute;
+    color: rgba(170, 140, 255, 0.18);
+    font-size: 16px;
+    animation: floatBg 16s linear infinite;
+  }
+
+  @keyframes floatBg {
+    from {
+      transform: translateY(100vh) scale(1);
+    }
+    to {
+      transform: translateY(-120px) scale(1.4);
+    }
+  }
+
+  .envelope-container {
+    cursor: pointer;
+    z-index: 5;
+  }
+
+  /* 💜 ENVELOPE (PASTEL PURPLE) */
+  .envelope {
+    width: 390px;
+    height: 270px;
+    background: #d6c2f0; /* lavender purple */
+    position: relative;
+    border-radius: 16px;
+    border: 3px solid #b39ddb; /* soft plum */
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+
+  /* FLAP */
+  .flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #c3a6e8; /* deeper pastel purple */
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 3;
+    border-bottom: 3px solid #b39ddb;
+  }
+
+  /* LETTER */
+  .letter {
+    position: absolute;
+    bottom: -150%;
+    width: 90%;
+    height: 235px;
+    background:
+      linear-gradient(0deg, rgba(255,255,255,0.95), rgba(255,255,255,0.95)),
+      repeating-linear-gradient(
+        0deg,
+        #fdf6ec,
+        #fdf6ec 26px,
+        #f6eadf 27px
+      );
+    left: 5%;
+    border-radius: 14px;
+    padding: 22px;
+    box-sizing: border-box;
+    text-align: center;
+    transition: bottom 1s ease 0.5s;
+    z-index: 1;
+    overflow-y: auto;
+    font-style: italic;
+  }
+
+  .letter h2 {
+    color: #7a3fa1;
+    margin-bottom: 10px;
+    font-size: 30px;
+  }
+
+  .letter p {
+    color: #3b2f2f;
+    font-size: 18px;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .signature {
+    margin-top: 18px;
+    font-size: 20px;
+    color: #6b4c8c;
+    text-align: right;
+  }
+
+  .open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .open .letter {
+    bottom: 18px;
+  }
+
+  .hint {
+    text-align: center;
+    margin-top: 16px;
+    color: #6b4c8c;
+    font-size: 18px;
+  }
+
+  /* Foreground hearts */
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp 3s linear forwards;
+    color: #b388ff;
+    z-index: 6;
+  }
+
+  @keyframes floatUp {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-220px) scale(1.6);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Romantic background music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_1c6c90c779.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Background hearts -->
+<script>
+  for (let i = 0; i < 18; i++) {
+    const bgHeart = document.createElement("div");
+    bgHeart.className = "bg-heart";
+    bgHeart.innerText = "♡";
+    bgHeart.style.left = Math.random() * 100 + "vw";
+    bgHeart.style.animationDelay = Math.random() * 10 + "s";
+    bgHeart.style.fontSize = (12 + Math.random() * 12) + "px";
+    document.body.appendChild(bgHeart);
+  }
+</script>
+
+<div>
+  <div class="envelope-container" onclick="openEnvelope()">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+
+      <div class="letter">
+        <h2>Udayyy ❤️</h2>
+        <p id="typedText"></p>
+        <div class="signature">— Yours, Anshika</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">Click the envelope 💌</div>
+</div>
+
+<script>
+  let opened = false;
+
+  const message = `I love you so much. I could never imagine a life without you.
+Please stay with me forever, loving me the way you do.
+
+I really want to spend my whole life with you.
+You matter to me a lot—more than you think and more than I express.
+
+And I am so excited to experience all the things we talk about.
+
+I love you, Uday. I love you so much. 💕`;
+
+  let index = 0;
+
+  function openEnvelope() {
+    if (opened) return;
+    opened = true;
+
+    document.getElementById("envelope").classList.add("open");
+    document.getElementById("music").play();
+    spawnHearts();
+    typeLetter();
+  }
+
+  function typeLetter() {
+    if (index < message.length) {
+      document.getElementById("typedText").innerText += message.charAt(index);
+      index++;
+      setTimeout(typeLetter, 40);
+    }
+  }
+
+  function spawnHearts() {
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "50px";
+      heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
